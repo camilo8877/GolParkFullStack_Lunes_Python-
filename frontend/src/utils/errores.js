@@ -3,6 +3,9 @@ export function mensajeDeError(error) {
     return "No pudimos conectar con el servidor. Intenta más tarde.";
   }
   const estado = error.response.status;
+  if (estado === 401) {
+    return error.response.data?.detail || "Correo o contraseña incorrectos.";
+  }
   if (estado === 404) {
     return error.response.data?.detail || "Ese turno no existe.";
   }
